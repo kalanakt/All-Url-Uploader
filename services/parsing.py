@@ -13,7 +13,8 @@ def extract_link_text(text: str, entities: list[MessageEntity] | None) -> str | 
             if entity.type == "text_link" and entity.url:
                 return entity.url
             if entity.type == "url":
-                return text[entity.offset : entity.offset + entity.length]
+                # Telegram offsets are UTF-16 code units, not Python characters.
+                return entity.extract_from(text)
     if "http://" in text or "https://" in text:
         return text
     return None
